@@ -1,111 +1,151 @@
 {
-  "adapters": {
-    "old": {
-      "serial": "a",
-      "cap": "or"
+  "stations": {
+    "S": {
+      "head": 1,
+      "posture": "upright",
+      "keeper": "K"
     },
-    "fresh": {
-      "serial": "b",
-      "cap": "each"
-    },
-    "spare": {
-      "serial": "c",
-      "cap": "each"
+    "T": {
+      "head": 9,
+      "independent": true
     }
   },
-  "modes": {
-    "easy": [
-      "p"
-    ],
-    "full": [
-      "p",
-      "q"
-    ]
+  "heads": {
+    "1": {
+      "kind": "or",
+      "points": [
+        "p",
+        "q"
+      ]
+    },
+    "2": {
+      "kind": "direct",
+      "points": [
+        "p",
+        "q"
+      ]
+    }
   },
-  "reports": [
-    [
-      "old",
-      "P",
-      0,
-      "pOnly",
-      1
+  "parts": {
+    "A": {
+      "on": "S",
+      "done": [],
+      "order": [
+        "one",
+        "two"
+      ]
+    },
+    "B": {
+      "on": null,
+      "order": [
+        "one"
+      ]
+    },
+    "C": {
+      "on": "cart",
+      "order": [
+        "hold"
+      ]
+    }
+  },
+  "resources": {
+    "keeper": {
+      "name": "K",
+      "capacity": 1
+    },
+    "newHeadReady": 20,
+    "poseCheckAvailable": [
+      20,
+      36
     ],
-    [
-      "old",
-      "P",
-      1,
-      "or",
-      1
-    ],
-    [
-      "old",
-      "P",
-      2,
-      "or",
-      1
-    ],
-    [
-      "fresh",
-      "P",
-      3,
-      "p",
-      1
-    ],
-    [
-      "fresh",
-      "P",
-      3,
-      "q",
-      0
-    ],
-    [
-      "spare",
-      "Q",
-      2,
-      "p",
-      1
-    ],
-    [
-      "spare",
-      "Q",
-      2,
-      "q",
-      1
-    ]
-  ],
+    "transferTime": {
+      "toKeeper": 2,
+      "fromKeeper": 4
+    }
+  },
+  "orders": {
+    "A": {
+      "oneAt": 16,
+      "twoDue": 35
+    },
+    "B": {
+      "station": "S",
+      "canStart": 19,
+      "due": 35
+    },
+    "C": {
+      "needs": "keeper",
+      "canStart": 18,
+      "due": 37
+    }
+  },
   "events": [
     [
-      "take",
-      "P",
-      "easy"
+      2,
+      "or",
+      "S",
+      1,
+      "upright",
+      true
     ],
     [
-      "mounted",
-      "fresh",
-      "P",
-      3
+      3,
+      "or",
+      "S",
+      1,
+      "upright",
+      true
     ],
     [
-      "resetRead",
-      "P"
+      5,
+      "commit",
+      "A",
+      "one"
     ],
     [
-      "ask",
-      "Q",
-      "oldSlot"
+      11,
+      "request",
+      "A",
+      "two"
     ],
     [
-      "detached",
-      "P",
-      "oldSlot"
+      17,
+      "request",
+      "C",
+      "hold"
     ],
     [
-      "take",
-      "Q",
-      "full"
+      19,
+      "request",
+      "B",
+      "one"
+    ],
+    [
+      20,
+      "headAdopted",
+      "S",
+      2
+    ],
+    [
+      23,
+      "oreportLate",
+      "S",
+      1,
+      "upright",
+      true
     ]
   ],
-  "limits": {
-    "oldSlot": 1
+  "control": {
+    "partLifted": "lift-A",
+    "keeperReceived": "kept-A",
+    "headAck": "ack-2",
+    "independentPart": "D",
+    "singlePointWitness": [
+      "A",
+      1,
+      "upright",
+      "p",
+      15
+    ]
   }
 }
