@@ -71,7 +71,8 @@
     "B": {
       "station": "S",
       "canStart": 19,
-      "due": 35
+      "due": 35,
+      "secondsToComplete": 30
     },
     "C": {
       "needs": "keeper",
