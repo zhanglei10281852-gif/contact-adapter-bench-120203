@@ -1,0 +1,53 @@
+{
+  "source": "staging-clamp",
+  "role": "可逆过渡夹和接班点",
+  "wire": "lines",
+  "commands": [
+    "receive",
+    "release"
+  ],
+  "reports": {
+    "free": {
+      "minute": 16,
+      "kind": "clampFree",
+      "payload": {
+        "station": "K",
+        "compatible": [
+          "A",
+          "C"
+        ],
+        "capacity": 1
+      }
+    },
+    "same-5": {
+      "minute": 18,
+      "kind": "keeperReceived",
+      "payload": {
+        "part": "A",
+        "clamp": "K",
+        "proof": "keep18"
+      },
+      "verb": "receive",
+      "subject": "A"
+    },
+    "clamp-out": {
+      "minute": 23,
+      "kind": "keeperReleased",
+      "payload": {
+        "part": "A",
+        "clamp": "K",
+        "proof": "out23"
+      },
+      "verb": "release",
+      "subject": "A"
+    },
+    "crew": {
+      "minute": 20,
+      "kind": "nextShiftReady",
+      "payload": {
+        "job": "two-A",
+        "incomingCrew": "B"
+      }
+    }
+  }
+}

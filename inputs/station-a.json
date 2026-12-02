@@ -1,0 +1,62 @@
+{
+  "source": "pin-bench",
+  "role": "设备接头和原夹台",
+  "wire": "object",
+  "commands": [
+    "change-head",
+    "loosen",
+    "trial"
+  ],
+  "reports": {
+    "pin-light": {
+      "minute": 3,
+      "kind": "eitherLit",
+      "payload": {
+        "station": "S",
+        "generation": 1,
+        "posture": "upright",
+        "witness": [
+          "p",
+          "q"
+        ]
+      }
+    },
+    "same-5": {
+      "minute": 20,
+      "kind": "headAdopted",
+      "payload": {
+        "station": "S",
+        "generation": 2,
+        "probe": "direct"
+      },
+      "verb": "change-head",
+      "subject": "S"
+    },
+    "loosen": {
+      "minute": 18,
+      "kind": "actuallyLoosened",
+      "payload": {
+        "part": "A",
+        "fixture": "S",
+        "proof": "loosen18"
+      },
+      "verb": "loosen",
+      "subject": "A"
+    },
+    "pin-pq": {
+      "minute": 30,
+      "kind": "directRead",
+      "payload": {
+        "part": "A",
+        "head": 2,
+        "pose": "reseat-A",
+        "readings": {
+          "p": true,
+          "q": true
+        }
+      },
+      "verb": "trial",
+      "subject": "A"
+    }
+  }
+}

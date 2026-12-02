@@ -1,0 +1,18 @@
+{
+  "consumer": "工序牌",
+  "readback": [
+    "ticket",
+    "part",
+    "step",
+    "posture",
+    "head"
+  ],
+  "prior": {
+    "ticket": "one-A",
+    "part": "A",
+    "step": "one",
+    "posture": "upright",
+    "head": 1
+  },
+  "contract": "接班仍用 ticket 查原步。工件去过渡夹后可以依原牌确认已完成步骤，双点授权需要新实测。"
+}
