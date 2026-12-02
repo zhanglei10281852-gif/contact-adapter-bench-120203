@@ -1,0 +1,111 @@
+{
+  "adapters": {
+    "old": {
+      "serial": "a",
+      "cap": "or"
+    },
+    "fresh": {
+      "serial": "b",
+      "cap": "each"
+    },
+    "spare": {
+      "serial": "c",
+      "cap": "each"
+    }
+  },
+  "modes": {
+    "easy": [
+      "p"
+    ],
+    "full": [
+      "p",
+      "q"
+    ]
+  },
+  "reports": [
+    [
+      "old",
+      "P",
+      0,
+      "pOnly",
+      1
+    ],
+    [
+      "old",
+      "P",
+      1,
+      "or",
+      1
+    ],
+    [
+      "old",
+      "P",
+      2,
+      "or",
+      1
+    ],
+    [
+      "fresh",
+      "P",
+      3,
+      "p",
+      1
+    ],
+    [
+      "fresh",
+      "P",
+      3,
+      "q",
+      0
+    ],
+    [
+      "spare",
+      "Q",
+      2,
+      "p",
+      1
+    ],
+    [
+      "spare",
+      "Q",
+      2,
+      "q",
+      1
+    ]
+  ],
+  "events": [
+    [
+      "take",
+      "P",
+      "easy"
+    ],
+    [
+      "mounted",
+      "fresh",
+      "P",
+      3
+    ],
+    [
+      "resetRead",
+      "P"
+    ],
+    [
+      "ask",
+      "Q",
+      "oldSlot"
+    ],
+    [
+      "detached",
+      "P",
+      "oldSlot"
+    ],
+    [
+      "take",
+      "Q",
+      "full"
+    ]
+  ],
+  "limits": {
+    "oldSlot": 1
+  }
+}
